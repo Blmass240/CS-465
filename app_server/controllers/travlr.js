@@ -1,16 +1,16 @@
-var fs = require('fs');
-
-var trips = JSON.parse(
-    fs.readFileSync('./data/trips.json', 'utf8')
-);
+const Trip = require('../models/travlr');
 
 const travlr = (req, res) => {
-    res.render('travlr', {
-        title: 'Travel',
-        trips
-    });
+    Trip.find()
+        .then(trips => {
+            res.render('travlr', {
+                title: 'Travel',
+                trips
+            });
+        })
+        .catch(err => {
+            res.status(500).send(err);
+        });
 };
 
-module.exports = {
-    travlr
-};
+module.exports = { travlr };
