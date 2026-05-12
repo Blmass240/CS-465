@@ -1,16 +1,22 @@
-const Trip = require('../models/travlr');
+const tripsEndpoint = 'http://localhost:3000/api/trips';
 
-const travlr = (req, res) => {
-    Trip.find()
-        .then(trips => {
-            res.render('travlr', {
-                title: 'Travel',
-                trips
-            });
-        })
-        .catch(err => {
-            res.status(500).send(err);
-        });
+const options = {
+    method: 'GET',
+    headers: {
+        'Accept': 'application/json'
+    }
 };
 
-module.exports = { travlr };
+const travel = async (req, res) => {
+    await fetch(tripsEndpoint, options)
+        .then(res => res.json())
+        .then(json => {
+            res.render('travel', {
+                title: 'Travlr Getaways',
+                trips: json
+            });
+        })
+        .catch(err => res.status(500).send(err.message));
+};
+
+module.exports = { travel };
