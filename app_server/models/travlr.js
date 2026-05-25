@@ -14,6 +14,6 @@ const tripSchema = new mongoose.Schema({
 });
 
 // Create the model
-const Trip = mongoose.model('trips', tripSchema);
+const Trip = mongoose.model('Trip', tripSchema);
 
 module.exports = Trip;

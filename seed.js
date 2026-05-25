@@ -1,5 +1,11 @@
-const mongoose = require('./app_server/models/db');
+const crypto = require('crypto');
+global.crypto = crypto.webcrypto;
+
+const mongoose = require('mongoose');
 const Trip = require('./app_server/models/travlr');
+
+// connect to DB FIRST
+mongoose.connect('mongodb://127.0.0.1/travlr');
 
 const trips = [
     {
@@ -10,7 +16,7 @@ const trips = [
         resort: 'Ocean Resort',
         perPerson: '$2000',
         image: 'reef1.jpg',
-        description: 'Gale Reef - Sed et augue lorem. In sit amet placerat arcu.'
+        description: 'Gale Reef - Sed et augue lorem.'
     },
     {
         code: 'DR002',
@@ -20,7 +26,7 @@ const trips = [
         resort: 'Beachside Resort',
         perPerson: '$1800',
         image: 'reef2.jpg',
-        description: 'Dawson Reef - Integer magna leo, posuere et dignissim vitae.'
+        description: 'Dawson Reef - Integer magna leo.'
     },
     {
         code: 'CR003',
@@ -30,11 +36,10 @@ const trips = [
         resort: 'Lagoon Resort',
         perPerson: '$2200',
         image: 'reef3.jpg',
-        description: 'Claire’s Reef - Donec sed felis risus. Nulla facilisi.'
+        description: 'Claire’s Reef - Donec sed felis risus.'
     }
 ];
 
-// Clear existing documents first (optional)
 Trip.deleteMany({})
     .then(() => Trip.insertMany(trips))
     .then(() => {

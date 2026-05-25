@@ -4,12 +4,16 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 
+// DATABASE CONNECTION
+require('./app_server/models/db');
+
+// ROUTES
 var indexRouter = require('./app_server/routes/index');
 
 var app = express();
 var exphbs = require('express-handlebars');
 
-// view engine setup
+// VIEW ENGINE SETUP
 app.set('views', path.join(__dirname, 'app_server', 'views'));
 app.set('view engine', 'hbs');
 
@@ -17,29 +21,36 @@ app.engine('hbs', exphbs.engine({
   extname: '.hbs',
   defaultLayout: 'main',
   layoutsDir: path.join(__dirname, 'app_server/views/layouts'),
-  partialsDir: path.join(__dirname, 'app_server/views/partials')
+  partialsDir: path.join(__dirname, 'app_server/views/partials'),
+  runtimeOptions: {
+    allowProtoPropertiesByDefault: true,
+    allowProtoMethodsByDefault: true
+  }
 }));
 
+// MIDDLEWARE
 app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
+// ROUTES
 app.use('/', indexRouter);
 
-// catch 404 and forward to error handler
+// CATCH 404
 app.use(function(req, res, next) {
   next(createError(404));
 });
 
-// error handler
+// ERROR HANDLER
 app.use(function(err, req, res, next) {
-  // set locals, only providing error in development
-  res.locals.message = err.message;
-  res.locals.error = req.app.get('env') === 'development' ? err : {};
 
-  // render the error page
+  res.locals.message = err.message;
+  res.locals.error = req.app.get('env') === 'development'
+    ? err
+    : {};
+
   res.status(err.status || 500);
   res.render('error');
 });
