@@ -1,3 +1,5 @@
+const crypto = require('crypto');
+global.crypto = crypto.webcrypto;
 const mongoose = require('./app_server/models/db');
 const Trip = require('./app_server/models/travlr');
 

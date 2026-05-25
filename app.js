@@ -20,8 +20,13 @@ app.engine('hbs', exphbs.engine({
   extname: '.hbs',
   defaultLayout: 'main',
   layoutsDir: path.join(__dirname, 'app_server/views/layouts'),
-  partialsDir: path.join(__dirname, 'app_server/views/partials')
+  partialsDir: path.join(__dirname, 'app_server/views/partials'),
+  runtimeOptions: {
+    allowProtoPropertiesByDefault: true,
+    allowProtoMethodsByDefault: true
+  }
 }));
+
 
 app.use(logger('dev'));
 app.use(express.json());

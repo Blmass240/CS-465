@@ -4,6 +4,8 @@
  * Module dependencies.
  */
 
+require('./crypto-polyfill');
+
 var app = require('../app');
 var debug = require('debug')('travlr:server');
 var http = require('http');

@@ -3,12 +3,7 @@ const router = express.Router();
 
 const ctrlTrips = require('../controllers/trips');
 
-router
-    .route('/trips')
-    .get(ctrlTrips.tripsList);
-
-router
-    .route('/trips/:tripCode')
-    .get(ctrlTrips.tripsFindCode);
+router.get('/trips', ctrlTrips.tripsList);
+router.get('/trips/:tripCode', ctrlTrips.tripsFindCode);
 
 module.exports = router;

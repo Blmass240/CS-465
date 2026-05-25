@@ -8,15 +8,21 @@ const options = {
 };
 
 const travel = async (req, res) => {
-    await fetch(tripsEndpoint, options)
-        .then(res => res.json())
-        .then(json => {
-            res.render('travel', {
-                title: 'Travlr Getaways',
-                trips: json
-            });
-        })
-        .catch(err => res.status(500).send(err.message));
+    try {
+        const response = await fetch(tripsEndpoint, options);
+        const json = await response.json();
+
+        console.log("API DATA:", json);
+
+        res.render('travlr', {   // IMPORTANT: matches your file name travlr.hbs
+            title: 'Travel',
+            trips: json
+        });
+
+    } catch (err) {
+        console.error(err);
+        res.status(500).send(err.message);
+    }
 };
 
 module.exports = { travel };
