@@ -1,14 +1,17 @@
 const express = require('express');
 const router = express.Router();
+const tripsController = require('../controllers/trips');
 
-const ctrlTrips = require('../controllers/trips');
+// GET all trips  ⭐ REQUIRED
+router.get('/trips', tripsController.tripsList);
 
-router
-    .route('/trips')
-    .get(ctrlTrips.tripsList);
+// GET one trip by code ⭐ REQUIRED
+router.get('/trips/:tripCode', tripsController.tripsFindCode);
 
-router
-    .route('/trips/:tripCode')
-    .get(ctrlTrips.tripsFindCode);
+// POST add trip
+router.post('/trips', tripsController.addTrip);
+
+// PUT update trip
+router.put('/trips/:tripCode', tripsController.updateTrip);
 
 module.exports = router;

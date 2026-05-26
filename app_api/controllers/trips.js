@@ -1,49 +1,59 @@
 const mongoose = require('mongoose');
 const Trip = mongoose.model('trips');
 
+// GET all trips
 const tripsList = async (req, res) => {
-    try {
-        const trips = await Trip.find({}).exec();
-
-        if (!Array.isArray(trips)) {
-            return res
-                .status(404)
-                .json({ message: "Unexpected API response" });
-        }
-
-        if (trips.length === 0) {
-            return res
-                .status(404)
-                .json({ message: "No trips found" });
-        }
-
-        res.status(200).json(trips);
-
-    } catch (err) {
-        res.status(500).json(err);
-    }
+  try {
+    const trips = await Trip.find({});
+    res.status(200).json(trips);
+  } catch (err) {
+    res.status(500).json(err);
+  }
 };
 
+// GET one trip
 const tripsFindCode = async (req, res) => {
-    try {
-        const trip = await Trip
-            .find({ code: req.params.tripCode })
-            .exec();
+  try {
+    const trip = await Trip.findOne({ code: req.params.tripCode });
 
-        if (!trip) {
-            return res
-                .status(404)
-                .json({ message: "Trip not found" });
-        }
-
-        res.status(200).json(trip);
-
-    } catch (err) {
-        res.status(500).json(err);
+    if (!trip) {
+      return res.status(404).json({ message: "Trip not found" });
     }
+
+    res.status(200).json(trip);
+  } catch (err) {
+    res.status(500).json(err);
+  }
+};
+
+// POST
+const addTrip = async (req, res) => {
+  try {
+    const newTrip = await Trip.create(req.body);
+    res.status(201).json(newTrip);
+  } catch (err) {
+    res.status(400).json(err);
+  }
+};
+
+// PUT
+const updateTrip = async (req, res) => {
+  try {
+    const updated = await Trip.findOneAndUpdate(
+      { code: req.params.tripCode },
+      req.body,
+      { new: true }
+    );
+
+    res.status(200).json(updated);
+  } catch (err) {
+    res.status(400).json(err);
+  }
 };
 
 module.exports = {
-    tripsList,
-    tripsFindCode
+  tripsList,
+  tripsFindCode,
+  addTrip,
+  updateTrip
 };
